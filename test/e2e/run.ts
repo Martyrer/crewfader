@@ -11,15 +11,15 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Glob, type ServerWebSocket, type Subprocess, spawn, spawnSync } from "bun";
 
-const PLUGIN = resolve("com.martyrer.voice-balance.sdPlugin");
-const TEST_APP = "voice-balance-test.exe";
-const TEMP = mkdtempSync(join(tmpdir(), "voice-balance-"));
+const PLUGIN = resolve("com.martyrer.crewfader.sdPlugin");
+const TEST_APP = "crewfader-test.exe";
+const TEMP = mkdtempSync(join(tmpdir(), "crewfader-"));
 /** With capitals, like Discord.exe. The plugin must not care. */
-const TEST_APP_PATH = join(TEMP, "Voice-Balance-Test.exe");
+const TEST_APP_PATH = join(TEMP, "CrewFader-Test.exe");
 const PROBE = join(TEMP, "volumes.exe");
 const SOUND = join(TEMP, "silence.wav");
-const DIAL = { action: "com.martyrer.voice-balance.dial", context: "dial", device: "deck" };
-const KEY = { action: "com.martyrer.voice-balance.key", context: "key", device: "deck" };
+const DIAL = { action: "com.martyrer.crewfader.dial", context: "dial", device: "deck" };
+const KEY = { action: "com.martyrer.crewfader.key", context: "key", device: "deck" };
 
 type Message = {
 	event: string;
@@ -157,7 +157,7 @@ async function startPlugin(): Promise<void> {
 		colors: {},
 		devicePixelRatio: 1,
 		devices: [{ id: "deck", name: "Test", size: { columns: 4, rows: 2 }, type: 7 }],
-		plugin: { uuid: "com.martyrer.voice-balance", version: "0.1.0.0" },
+		plugin: { uuid: "com.martyrer.crewfader", version: "0.1.0.0" },
 	};
 	plugin = spawn(
 		[
@@ -175,7 +175,7 @@ async function startPlugin(): Promise<void> {
 beforeAll(async () => {
 	const running = powershell(
 		"-Command",
-		"Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object CommandLine -match 'com.martyrer.voice-balance.sdPlugin.bin.plugin.js' | Select-Object -ExpandProperty ProcessId",
+		"Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object CommandLine -match 'com.martyrer.crewfader.sdPlugin.bin.plugin.js' | Select-Object -ExpandProperty ProcessId",
 	);
 	if (running.trim()) {
 		throw new Error("The plugin is running in Stream Deck. Both would change the same volumes.");

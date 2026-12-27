@@ -3,8 +3,8 @@ import { $ } from "bun";
 
 import { thirdPartyNotices } from "./notices";
 
-const bin = "com.martyrer.voice-balance.sdPlugin/bin";
-const addon = `${bin}/voice-balance-audio.node`;
+const bin = "com.martyrer.crewfader.sdPlugin/bin";
+const addon = `${bin}/crewfader-audio.node`;
 
 // Rust writes source paths into the file, and those include the name of the Windows user.
 const home = homedir();
@@ -27,14 +27,14 @@ await Bun.write(`${bin}/THIRD_PARTY_NOTICES.txt`, notices);
 await Bun.write(`${bin}/package.json`, `{ "type": "module" }\n`);
 
 // A running plugin locks this file, so it is only replaced when it changed.
-const built = await Bun.file("native/target/release/voice_balance_audio.dll").bytes();
+const built = await Bun.file("native/target/release/crewfader_audio.dll").bytes();
 if (Buffer.from(built).includes(home))
 	throw new Error("The native module contains your user name.");
 const current = Bun.file(addon);
 if (!(await current.exists()) || !Bun.deepEquals(built, await current.bytes())) {
 	await Bun.write(addon, built).catch((cause: unknown) => {
 		throw new Error(
-			"Could not replace the native module. If the plugin is running, stop it with `bunx streamdeck stop com.martyrer.voice-balance`.",
+			"Could not replace the native module. If the plugin is running, stop it with `bunx streamdeck stop com.martyrer.crewfader`.",
 			{ cause },
 		);
 	});

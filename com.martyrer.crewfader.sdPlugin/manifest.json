@@ -1,12 +1,12 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
-	"UUID": "com.martyrer.voice-balance",
-	"Name": "Voice Balance",
-	"Version": "0.1.0.0",
+	"UUID": "com.martyrer.crewfader",
+	"Name": "CrewFader",
+	"Version": "0.2.0.0",
 	"Author": "Martyrer",
 	"Description": "Balance your friends' voices against everything else you hear, with one dial or button.",
-	"URL": "https://github.com/Martyrer/streamdeck-voice-balance",
-	"Category": "Voice Balance",
+	"URL": "https://github.com/Martyrer/crewfader",
+	"Category": "CrewFader",
 	"CategoryIcon": "imgs/category",
 	"Icon": "imgs/plugin",
 	"CodePath": "bin/plugin.js",
@@ -26,7 +26,7 @@
 	"Actions": [
 		{
 			"Name": "Balance Dial",
-			"UUID": "com.martyrer.voice-balance.dial",
+			"UUID": "com.martyrer.crewfader.dial",
 			"Icon": "imgs/action",
 			"Tooltip": "Turn to favor your friends or your content.",
 			"PropertyInspectorPath": "ui/settings.html",
@@ -49,7 +49,7 @@
 		},
 		{
 			"Name": "Balance Button",
-			"UUID": "com.martyrer.voice-balance.key",
+			"UUID": "com.martyrer.crewfader.key",
 			"Icon": "imgs/key-action",
 			"Tooltip": "Focus on a side, step toward it, go back to the center, or mute it.",
 			"PropertyInspectorPath": "ui/key.html",

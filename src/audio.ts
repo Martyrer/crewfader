@@ -18,6 +18,6 @@ type Native = { AudioEngine: new (onError: (message: string) => void) => AudioEn
 /** Throws if Windows audio cannot be opened. `onError` hears about later problems. */
 export function openAudio(onError: (message: string) => void): AudioEngine {
 	const load = createRequire(import.meta.url);
-	const native = load("./voice-balance-audio.node") as Native;
+	const native = load("./crewfader-audio.node") as Native;
 	return new native.AudioEngine(onError);
 }

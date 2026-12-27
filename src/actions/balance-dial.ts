@@ -19,7 +19,7 @@ const STRIP_MIDDLE = 100;
 type Drawable = { setFeedback(feedback: FeedbackPayload): Promise<void> };
 
 export class BalanceDial extends SingletonAction {
-	override readonly manifestId = "com.martyrer.voice-balance.dial";
+	override readonly manifestId = "com.martyrer.crewfader.dial";
 
 	/** Redraws every dial that is on screen. */
 	readonly redraw = throttle(() => {

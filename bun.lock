@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "streamdeck-voice-balance",
+      "name": "crewfader",
       "dependencies": {
         "@elgato/streamdeck": "3.0.9",
       },

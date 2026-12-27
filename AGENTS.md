@@ -1,4 +1,4 @@
-# Voice Balance
+# CrewFader
 
 A Stream Deck plugin for Windows. TypeScript, and a Rust addon
 

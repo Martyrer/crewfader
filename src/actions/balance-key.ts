@@ -17,7 +17,7 @@ import { REDRAW_INTERVAL, throttle } from "../throttle";
 type Stored = Partial<Button>;
 
 export class BalanceKey extends SingletonAction<Stored> {
-	override readonly manifestId = "com.martyrer.voice-balance.key";
+	override readonly manifestId = "com.martyrer.crewfader.key";
 
 	/** What each button on screen does. */
 	readonly #buttons = new Map<string, Button>();

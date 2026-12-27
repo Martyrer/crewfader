@@ -1,4 +1,4 @@
-# Voice Balance
+# CrewFader
 
 Balance your friends' voices against everything else you hear, with one Stream Deck dial or a few
 buttons.
@@ -16,8 +16,8 @@ buttons.
 Needs Windows 10 or later and Stream Deck 7.1 or later.
 
 Download the `.streamDeckPlugin` file from the
-[latest release](https://github.com/Martyrer/streamdeck-voice-balance/releases/latest) and open it.
-Voice Balance is not on the Elgato Marketplace yet.
+[latest release](https://github.com/Martyrer/crewfader/releases/latest) and open it.
+CrewFader is not on the Elgato Marketplace yet.
 
 ## Use
 

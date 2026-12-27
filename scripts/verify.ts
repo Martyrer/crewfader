@@ -7,7 +7,7 @@ const checks = [
 	{ name: "types", cmd: "bun run typecheck" },
 	{ name: "lint", cmd: "bun run lint" },
 	{ name: "tests", cmd: "bun test" },
-	{ name: "manifest", cmd: "bunx streamdeck validate com.martyrer.voice-balance.sdPlugin" },
+	{ name: "manifest", cmd: "bunx streamdeck validate com.martyrer.crewfader.sdPlugin" },
 	{ name: "rust format", cmd: "cargo fmt --check", cwd: "native" },
 	{
 		name: "rust lint",

@@ -22,7 +22,7 @@ Then restart Stream Deck once.
 ## Make a change
 
 ```sh
-bunx streamdeck stop com.martyrer.voice-balance   # Windows locks the native module while it runs
+bunx streamdeck stop com.martyrer.crewfader   # Windows locks the native module while it runs
 bun run e2e                                       # builds, then tests with real audio
 bun run restart
 bun run verify                                    # everything that CI checks

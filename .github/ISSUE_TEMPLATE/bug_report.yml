@@ -17,10 +17,10 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: Voice Balance 0.1.0, Stream Deck 8.0, Windows 11
+      placeholder: CrewFader 0.1.0, Stream Deck 8.0, Windows 11
     validations: { required: true }
   - type: textarea
     id: log
     attributes:
       label: Log
-      description: "From %APPDATA%\\Elgato\\StreamDeck\\Plugins\\com.martyrer.voice-balance.sdPlugin\\logs"
+      description: "From %APPDATA%\\Elgato\\StreamDeck\\Plugins\\com.martyrer.crewfader.sdPlugin\\logs"

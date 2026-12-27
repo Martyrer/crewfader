@@ -31,7 +31,7 @@ export async function thirdPartyNotices(bundledFiles: string[]): Promise<string>
 	const notices = await Promise.all(packages.map(notice));
 	const rust = await Bun.file("licenses/rust.txt").text();
 	notices.push(entry("Rust standard library", rust));
-	return ["Voice Balance includes the following third-party software.", ...notices].join("\n\n");
+	return ["CrewFader includes the following third-party software.", ...notices].join("\n\n");
 }
 
 async function npmPackages(files: string[]): Promise<Package[]> {

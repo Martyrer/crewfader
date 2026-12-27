@@ -32,12 +32,12 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
-          grep -F "\"Version\": \"${GITHUB_REF_NAME#v}.0\"" com.martyrer.voice-balance.sdPlugin/manifest.json
+          grep -F "\"Version\": \"${GITHUB_REF_NAME#v}.0\"" com.martyrer.crewfader.sdPlugin/manifest.json
       - run: bun run pack
       - run: bun run verify
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: voice-balance
+          name: crewfader
           path: "*.streamDeckPlugin"
           if-no-files-found: error
 
@@ -52,7 +52,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: voice-balance
+          name: crewfader
       - run: gh release create "$GITHUB_REF_NAME" *.streamDeckPlugin --verify-tag --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

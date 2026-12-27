@@ -1,4 +1,4 @@
-# Voice Balance
+# CrewFader
 
 Balances what a person hears on Windows between the people they talk to and everything else, from a
 Stream Deck.

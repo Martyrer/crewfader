@@ -1,6 +1,6 @@
 {
-	"name": "streamdeck-voice-balance",
-	"version": "0.1.0",
+	"name": "crewfader",
+	"version": "0.2.0",
 	"private": true,
 	"description": "Balances your friends' voices against everything else you hear, from a Stream Deck.",
 	"license": "MIT",
@@ -13,9 +13,9 @@
 		"lint": "bun lint --no-script --type-aware --max-warnings 0 src test scripts",
 		"verify": "bun scripts/verify.ts",
 		"e2e": "bun run build && bun test ./test/e2e/run.ts --timeout 30000",
-		"link": "streamdeck link com.martyrer.voice-balance.sdPlugin",
-		"restart": "streamdeck restart com.martyrer.voice-balance",
-		"pack": "bun run build && streamdeck pack com.martyrer.voice-balance.sdPlugin --force --no-update-check && bun fmt com.martyrer.voice-balance.sdPlugin/manifest.json"
+		"link": "streamdeck link com.martyrer.crewfader.sdPlugin",
+		"restart": "streamdeck restart com.martyrer.crewfader",
+		"pack": "bun run build && streamdeck pack com.martyrer.crewfader.sdPlugin --force --no-update-check && bun fmt com.martyrer.crewfader.sdPlugin/manifest.json"
 	},
 	"devDependencies": {
 		"@elgato/cli": "1.10.8",
@@ -28,6 +28,6 @@
 	"packageManager": "bun@1.5.0",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/Martyrer/streamdeck-voice-balance.git"
+		"url": "git+https://github.com/Martyrer/crewfader.git"
 	}
 }

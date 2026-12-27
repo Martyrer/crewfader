@@ -42,7 +42,7 @@ impl AudioEngine {
         let (sender, receiver) = channel();
         let (ready, is_ready) = sync_channel(1);
         let status = Arc::<Status>::default();
-        let thread = std::thread::Builder::new().name("voice-balance-audio".into()).spawn({
+        let thread = std::thread::Builder::new().name("crewfader-audio".into()).spawn({
             let (sender, status) = (sender.clone(), status.clone());
             move || {
                 engine::run(sender, receiver, status, ready, |message| {
