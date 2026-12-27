@@ -15,8 +15,9 @@ buttons.
 
 Needs Windows 10 or later and Stream Deck 7.1 or later.
 
-Voice Balance is not on the Elgato Marketplace yet. Until then, you can
-[build it yourself](CONTRIBUTING.md#set-up).
+Download the `.streamDeckPlugin` file from the
+[latest release](https://github.com/Martyrer/streamdeck-voice-balance/releases/latest) and open it.
+Voice Balance is not on the Elgato Marketplace yet.
 
 ## Use
 
