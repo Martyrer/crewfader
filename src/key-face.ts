@@ -1,5 +1,5 @@
 import { type Balance, CENTER, shareOf, type Side } from "./balance";
-import { strength } from "./dial-face";
+import { needleColor, strength } from "./dial-face";
 import type { Settings } from "./settings";
 import { isActive, kindOf, type Button, sideOf } from "./button";
 import { bar, document, fade, MUTED_COLOR, shorten, speaker, text } from "./svg";
@@ -33,7 +33,7 @@ function drawPicture(button: Button, balance: Balance, settings: Settings, color
 		const shown = balance.muted[side] ? MUTED_COLOR : color;
 		return drawStep(side, shareOf(balance, side), shown);
 	}
-	return drawTarget(button, settings);
+	return drawTarget(button, balance, settings);
 }
 
 /** The side's share now, with an arrow to where the button moves the balance. */
@@ -52,10 +52,11 @@ function drawStep(side: Side, share: number, color: string): string {
 }
 
 /** A small copy of the dial's scale, with the needle where the button will put it. */
-function drawTarget(button: Button, settings: Settings): string {
+function drawTarget(button: Button, balance: Balance, settings: Settings): string {
 	const side = sideOf(button.task);
-	const share = side === "content" ? button.focus : 100 - button.focus;
-	const position = ((side ? share : CENTER) / 100) * (TICKS - 1);
+	const focused = side === "content" ? button.focus : 100 - button.focus;
+	const share = side ? focused : CENTER;
+	const position = (share / 100) * (TICKS - 1);
 	const middle = (TICKS - 1) / 2;
 	const ticks = Array.from({ length: TICKS }, (_, index) => {
 		if (Math.abs(index - position) * TICK_GAP < 4.5) return "";
@@ -66,5 +67,8 @@ function drawTarget(button: Button, settings: Settings): string {
 		if (index === middle) return bar(x, 40 - height, 3, height, "#ffffff", 0.6);
 		return bar(x, 40 - height, 3, height, fade(color, inFront ? 1 : 0.25));
 	});
-	return [...ticks, bar(FIRST_TICK + position * TICK_GAP, 11, 5, 33, "#ffffff")].join("");
+	return [
+		...ticks,
+		bar(FIRST_TICK + position * TICK_GAP, 11, 5, 33, needleColor(share, balance, settings)),
+	].join("");
 }

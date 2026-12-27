@@ -5,6 +5,7 @@ import { parseButton } from "../src/button";
 import { drawDial } from "../src/dial-face";
 import { drawKey } from "../src/key-face";
 import { DEFAULT_SETTINGS } from "../src/settings";
+import { MUTED_COLOR } from "../src/svg";
 
 const { friendsColor, contentColor } = DEFAULT_SETTINGS;
 
@@ -25,8 +26,15 @@ function read(svg: string) {
 	const bars = [
 		...svg.matchAll(/<rect x="([\d.]+)"[^>]* width="([\d.]+)"[^>]* fill="(#\w+)"/g),
 	].map(([, x, width, color]) => ({ x: Number(x) + Number(width) / 2, width, color: color! }));
-	const needle = bars.find(({ width, color }) => width === "5" && color === "#ffffff")?.x;
-	return { svg, texts, words: texts.map(({ value }) => value), bars, needle: needle ?? Number.NaN };
+	const needle = bars.find(({ width }) => width === "5") ?? { x: Number.NaN, color: "" };
+	return {
+		svg,
+		texts,
+		words: texts.map(({ value }) => value),
+		bars,
+		needle: needle.x,
+		needleColor: needle.color,
+	};
 }
 
 const brightness = (color: string) => Number.parseInt(color.slice(1, 3), 16);
@@ -51,6 +59,21 @@ test("friends are on the left and content on the right", () => {
 	const friends = bars.filter(({ color }) => color === friendsColor);
 	expect(friends.length).toBeGreaterThan(3);
 	expect(friends.every(({ x }) => x < 100)).toBe(true);
+});
+
+test.each([
+	{ balance: at(50), color: "#ffffff" },
+	{ balance: at(25), color: "#c2c9ff" },
+	{ balance: at(0), color: friendsColor },
+	{ balance: at(100), color: contentColor },
+	{ balance: at(100, false, true), color: MUTED_COLOR },
+])("the needle takes on the color of the side it leans to: $color", ({ balance, color }) => {
+	expect(dial(balance).needleColor).toBe(color);
+});
+
+test("a focus button's needle has the color it will have on the dial", () => {
+	expect(key("focus-content", at(50)).needleColor).toBe(dial(at(80)).needleColor);
+	expect(key("center", at(80)).needleColor).toBe("#ffffff");
 });
 
 test("a side fades out as it loses, but its number stays readable", () => {

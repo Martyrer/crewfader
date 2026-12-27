@@ -1,7 +1,7 @@
 /** Ships with Windows. Stream Deck reads a single name here, not a list with fallbacks. */
 const FONT = "Bahnschrift";
 /** What a color fades into. Dark instead of see-through, so it works on any wallpaper. */
-const FADED = [0x24, 0x26, 0x30];
+const FADED = "#242630";
 export const MUTED_COLOR = "#7c808d";
 
 type Text = {
@@ -52,9 +52,16 @@ export function toDataUrl(svg: string): string {
 
 /** Fades a color, from 0 (gone dark) to 1 (full color). */
 export function fade(color: string, strength: number): string {
-	const channels = FADED.map((dark, index) => {
-		const full = Number.parseInt(color.slice(1 + index * 2, 3 + index * 2), 16);
-		return Math.round(dark + (full - dark) * strength)
+	return mix(FADED, color, strength);
+}
+
+/** A color between two others, from 0 (the first) to 1 (the second). */
+export function mix(from: string, to: string, amount: number): string {
+	const channels = [1, 3, 5].map((start) => {
+		const [first, second] = [from, to].map((color) =>
+			Number.parseInt(color.slice(start, start + 2), 16),
+		) as [number, number];
+		return Math.round(first + (second - first) * amount)
 			.toString(16)
 			.padStart(2, "0");
 	});

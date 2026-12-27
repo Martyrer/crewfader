@@ -1,6 +1,6 @@
 import { type Balance, CENTER, shareOf, type Side } from "./balance";
 import type { Settings } from "./settings";
-import { bar, document, fade, MUTED_COLOR, shorten, speaker, text } from "./svg";
+import { bar, document, fade, mix, MUTED_COLOR, shorten, speaker, text } from "./svg";
 
 /** One tick per default click, so the needle always lands on one. */
 const TICKS = 21;
@@ -19,11 +19,18 @@ export function drawDial(balance: Balance, settings: Settings): string {
 		`<rect width="200" height="100" fill="${backgroundColor}" opacity="${backgroundOpacity / 100}"/>`,
 		...Array.from({ length: TICKS }, (_, index) => drawTick(index, position, balance, settings)),
 		bar(needle, 48.5, 8, 43, "#000000", 0.5),
-		bar(needle, 50, 5, 40, "#ffffff"),
+		bar(needle, 50, 5, 40, needleColor(balance.share, balance, settings)),
 		drawSide("friends", balance, settings),
 		drawSide("content", balance, settings),
 		text(status(balance, settings), { x: 100, y: 26, size: 13, color: "#f0f1f5", outline: true }),
 	);
+}
+
+/** White in the center, and closer to a side's color the further the balance leans to it. */
+export function needleColor(share: number, { muted }: Balance, settings: Settings): string {
+	const side = share < CENTER ? "friends" : "content";
+	const color = muted[side] ? MUTED_COLOR : settings[`${side}Color`];
+	return mix("#ffffff", color, Math.abs(share - CENTER) / CENTER);
 }
 
 /** How strongly a side's color shows. It fades in as the side gains, and out as it loses. */
