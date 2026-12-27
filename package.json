@@ -15,7 +15,7 @@
 		"e2e": "bun run build && bun test ./test/e2e/run.ts --timeout 30000",
 		"link": "streamdeck link com.martyrer.voice-balance.sdPlugin",
 		"restart": "streamdeck restart com.martyrer.voice-balance",
-		"pack": "bun run build && streamdeck pack com.martyrer.voice-balance.sdPlugin --force"
+		"pack": "bun run build && streamdeck pack com.martyrer.voice-balance.sdPlugin --force --no-update-check && bun fmt com.martyrer.voice-balance.sdPlugin/manifest.json"
 	},
 	"devDependencies": {
 		"@elgato/cli": "1.10.8",
