@@ -31,7 +31,8 @@ jobs:
       - name: Check that the tag is the version in the manifest
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
-        run: grep -F "\"Version\": \"${GITHUB_REF_NAME#v}.0\"" com.martyrer.voice-balance.sdPlugin/manifest.json
+        run: |
+          grep -F "\"Version\": \"${GITHUB_REF_NAME#v}.0\"" com.martyrer.voice-balance.sdPlugin/manifest.json
       - run: bun run pack
       - run: bun run verify
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
