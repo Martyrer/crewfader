@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Balance button</title>
+		<script src="sdpi-components.js"></script>
+		<style>
+			[hidden] {
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<sdpi-item label="Press to">
+			<sdpi-select id="task" setting="task" default="focus-friends">
+				<option value="focus-friends">Focus on left side (friends)</option>
+				<option value="focus-content">Focus on right side (content)</option>
+				<option value="step-friends">Step toward left side (friends)</option>
+				<option value="step-content">Step toward right side (content)</option>
+				<option value="center">Go back to center</option>
+				<option value="mute-friends">Mute left side (friends)</option>
+				<option value="mute-content">Mute right side (content)</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Focus" data-task="focus" hidden>
+			<sdpi-range setting="focus" min="55" max="100" step="5" default="80" showlabels>
+				<span slot="min">55</span>
+				<span slot="max">100</span>
+			</sdpi-range>
+		</sdpi-item>
+		<sdpi-item label="Each press" data-task="step" hidden>
+			<sdpi-select setting="step" value-type="number" default="5">
+				<option value="2">2 (fine)</option>
+				<option value="5">5</option>
+				<option value="10">10 (fast)</option>
+			</sdpi-select>
+		</sdpi-item>
+		<div id="shared"></div>
+		<script src="shared.js"></script>
+		<script>
+			const task = document.getElementById("task");
+			const showOptions = () => {
+				const [kind] = (task.value ?? "focus-friends").split("-");
+				for (const item of document.querySelectorAll("[data-task]")) {
+					item.hidden = item.dataset.task !== kind;
+				}
+			};
+			task.addEventListener("valuechange", showOptions);
+			showOptions();
+		</script>
+	</body>
+</html>

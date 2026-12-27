@@ -1,0 +1,7 @@
+[fmt]
+useTabs = true
+printWidth = 100
+sortImports = false
+
+[lint]
+typeAware = true

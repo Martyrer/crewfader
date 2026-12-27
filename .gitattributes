@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+bun.lock linguist-generated
+*.sdPlugin/ui/sdpi-components.js linguist-vendored

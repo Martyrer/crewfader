@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Balance dial</title>
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Each click">
+			<sdpi-select setting="step" global value-type="number" default="5">
+				<option value="2">2 (fine)</option>
+				<option value="5">5</option>
+				<option value="10">10 (fast)</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Background">
+			<sdpi-color setting="backgroundColor" global default="#08090c"></sdpi-color>
+		</sdpi-item>
+		<sdpi-item label="Opacity">
+			<sdpi-range
+				setting="backgroundOpacity"
+				global
+				min="0"
+				max="100"
+				step="5"
+				default="0"
+				showlabels
+			>
+				<span slot="min">0%</span>
+				<span slot="max">100%</span>
+			</sdpi-range>
+		</sdpi-item>
+		<div id="shared"></div>
+		<script src="shared.js"></script>
+	</body>
+</html>

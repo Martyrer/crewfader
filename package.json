@@ -1,0 +1,33 @@
+{
+	"name": "streamdeck-voice-balance",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Balances your friends' voices against everything else you hear, from a Stream Deck.",
+	"license": "MIT",
+	"author": "Martyrer",
+	"type": "module",
+	"scripts": {
+		"build": "bun scripts/build.ts",
+		"fmt": "bun fmt",
+		"typecheck": "bun check --no-script",
+		"lint": "bun lint --no-script --type-aware --max-warnings 0 src test scripts",
+		"verify": "bun scripts/verify.ts",
+		"e2e": "bun run build && bun test ./test/e2e/run.ts --timeout 30000",
+		"link": "streamdeck link com.martyrer.voice-balance.sdPlugin",
+		"restart": "streamdeck restart com.martyrer.voice-balance",
+		"pack": "bun run build && streamdeck pack com.martyrer.voice-balance.sdPlugin --force"
+	},
+	"devDependencies": {
+		"@elgato/cli": "1.10.8",
+		"@types/bun": "1.5.0",
+		"bun": "1.5.0"
+	},
+	"dependencies": {
+		"@elgato/streamdeck": "3.0.9"
+	},
+	"packageManager": "bun@1.5.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Martyrer/streamdeck-voice-balance.git"
+	}
+}

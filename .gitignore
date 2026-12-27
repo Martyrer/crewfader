@@ -1,0 +1,5 @@
+native/target/
+node_modules/
+*.sdPlugin/bin/
+*.sdPlugin/logs/
+*.streamDeckPlugin

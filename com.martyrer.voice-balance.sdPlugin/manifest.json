@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"UUID": "com.martyrer.voice-balance",
+	"Name": "Voice Balance",
+	"Version": "0.1.0.0",
+	"Author": "Martyrer",
+	"Description": "Balance your friends' voices against everything else you hear, with one dial or button.",
+	"URL": "https://github.com/Martyrer/streamdeck-voice-balance",
+	"Category": "Voice Balance",
+	"CategoryIcon": "imgs/category",
+	"Icon": "imgs/plugin",
+	"CodePath": "bin/plugin.js",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"Actions": [
+		{
+			"Name": "Balance Dial",
+			"UUID": "com.martyrer.voice-balance.dial",
+			"Icon": "imgs/action",
+			"Tooltip": "Turn to favor your friends or your content.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": ["Encoder"],
+			"UserTitleEnabled": false,
+			"Encoder": {
+				"Icon": "imgs/dial",
+				"layout": "layouts/balance.json",
+				"TriggerDescription": {
+					"Rotate": "Friends / Content",
+					"Push": "Back to center",
+					"Touch": "Mute left or right side"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/dial"
+				}
+			]
+		},
+		{
+			"Name": "Balance Button",
+			"UUID": "com.martyrer.voice-balance.key",
+			"Icon": "imgs/key-action",
+			"Tooltip": "Focus on a side, step toward it, go back to the center, or mute it.",
+			"PropertyInspectorPath": "ui/key.html",
+			"Controllers": ["Keypad"],
+			"UserTitleEnabled": false,
+			"States": [
+				{
+					"Image": "imgs/dial"
+				}
+			]
+		}
+	]
+}
