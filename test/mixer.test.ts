@@ -14,7 +14,7 @@ function setUp(isWorking = true) {
 		isWorking: () => isWorking,
 		close: () => {},
 	};
-	const settings = { ...DEFAULT_SETTINGS, friendsApps: ["zoom.exe"], leftAloneApps: ["obs64.exe"] };
+	const settings = { ...DEFAULT_SETTINGS, friendsApps: ["chat.exe"], leftAloneApps: ["obs64.exe"] };
 	const balance = { share: 75, muted: { friends: false, content: false } };
 	const mixer = new Mixer(audio, balance, settings, () => void heard.changes++);
 	const control = { showAlert: () => Promise.resolve(void heard.alerts++) };
@@ -23,7 +23,8 @@ function setUp(isWorking = true) {
 
 test("the saved balance and app choices apply from the start", () => {
 	const { heard } = setUp();
-	expect(heard.rules).toEqual([["zoom.exe"], ["obs64.exe"]]);
+	expect(heard.rules[0]).toContain("chat.exe");
+	expect(heard.rules[1]).toEqual(["obs64.exe"]);
 	expect(heard.levels).toEqual([0.25, 1]);
 });
 
@@ -36,8 +37,9 @@ test("a control changes the sound, and the change is shown and saved", async () 
 
 test("changed app choices apply at once", () => {
 	const { mixer, heard } = setUp();
-	mixer.settings = { ...mixer.settings, leftAloneApps: [] };
-	expect(heard.rules).toEqual([["zoom.exe"], []]);
+	mixer.settings = { ...mixer.settings, friendsApps: [], leftAloneApps: [] };
+	expect(heard.rules[0]).not.toContain("chat.exe");
+	expect(heard.rules[1]).toEqual([]);
 });
 
 test("a control warns while Windows audio cannot be read, and keeps the change for later", async () => {

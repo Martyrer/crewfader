@@ -1,3 +1,4 @@
+import { friendsOf } from "./apps";
 import type { AudioEngine } from "./audio";
 import { type Balance, levelOf } from "./balance";
 import type { Settings } from "./settings";
@@ -39,7 +40,7 @@ export class Mixer {
 	}
 
 	#applyRules(): void {
-		this.audio.setRules(this.#settings.friendsApps, this.#settings.leftAloneApps);
+		this.audio.setRules(friendsOf(this.#settings), this.#settings.leftAloneApps);
 	}
 
 	#applyLevels(): void {

@@ -8,8 +8,13 @@ Stream Deck.
 ### Sound
 
 **Friends**:
-The side made of the voice apps the user picked, Discord by default.
+The side made of **Voice apps** and any other app the user picked.
 _Avoid_: Chat, party, voice channel
+
+**Voice app**:
+An app that is mainly for talking and that the plugin knows, such as Discord or Zoom. It starts as one
+of the **Friends**, until the user removes it.
+_Avoid_: Comms app, chat app
 
 **Content**:
 The side made of every app that is neither **Friends** nor **Left alone**, such as games, videos,

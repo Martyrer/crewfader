@@ -6,6 +6,8 @@ export type Settings = {
 	contentLabel: string;
 	friendsApps: string[];
 	leftAloneApps: string[];
+	/** Voice apps that were added to the friends once. The app lists decide about them now. */
+	knownVoiceApps: string[];
 	friendsColor: string;
 	contentColor: string;
 	backgroundColor: string;
@@ -17,8 +19,9 @@ export const DEFAULT_SETTINGS: Settings = {
 	step: 5,
 	friendsLabel: "Friends",
 	contentLabel: "Content",
-	friendsApps: ["discord.exe", "discordptb.exe", "discordcanary.exe"],
+	friendsApps: ["discord.exe"],
 	leftAloneApps: [],
+	knownVoiceApps: ["discord.exe"],
 	friendsColor: "#8593ff",
 	contentColor: "#ffae35",
 	backgroundColor: "#08090c",
@@ -35,6 +38,7 @@ export function parseSettings(stored: Record<string, unknown>): Settings {
 		contentLabel: text(stored.contentLabel) ?? DEFAULT_SETTINGS.contentLabel,
 		friendsApps: strings(stored.friendsApps) ?? DEFAULT_SETTINGS.friendsApps,
 		leftAloneApps: strings(stored.leftAloneApps) ?? DEFAULT_SETTINGS.leftAloneApps,
+		knownVoiceApps: strings(stored.knownVoiceApps) ?? DEFAULT_SETTINGS.knownVoiceApps,
 		friendsColor: color(stored.friendsColor) ?? DEFAULT_SETTINGS.friendsColor,
 		contentColor: color(stored.contentColor) ?? DEFAULT_SETTINGS.contentColor,
 		backgroundColor: color(stored.backgroundColor) ?? DEFAULT_SETTINGS.backgroundColor,

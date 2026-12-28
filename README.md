@@ -8,7 +8,7 @@ buttons.
 - **One control for both sides.** Turn toward your friends and the game gets quieter. Turn toward the
   game and your friends do.
 - **Your own levels stay.** In the center, every app plays exactly as loud as you set it.
-- **Works with new apps by itself.** Discord counts as friends, and every other app as content.
+- **Works with new apps by itself.** Voice apps count as friends, and every other app as content.
 - **Yours to style.** Pick a color pair or your own colors, names and background.
 
 ## Install
@@ -39,8 +39,9 @@ CrewFader is not on the Elgato Marketplace yet.
 
 Without a dial, a step button for each side and a center button do the same job.
 
-In the settings of any dial or button, choose which apps are friends and which to leave alone. An app
-is listed once it has played a sound.
+Discord, Vesktop, TeamSpeak, Mumble, Zoom, Slack, Microsoft Teams and Webex are friends from the start.
+In the settings of any dial or button, choose which other apps are friends and which to leave alone. An
+app is listed once it has played a sound.
 
 ## Good to know
 

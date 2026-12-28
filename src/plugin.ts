@@ -3,7 +3,7 @@ import { streamDeck } from "@elgato/streamdeck";
 
 import { BalanceDial } from "./actions/balance-dial";
 import { BalanceKey } from "./actions/balance-key";
-import { appOptions } from "./apps";
+import { addVoiceApps, appOptions } from "./apps";
 import { openAudio } from "./audio";
 import { Mixer } from "./mixer";
 import { DEFAULT_SETTINGS, parseBalance, parseSettings } from "./settings";
@@ -48,12 +48,23 @@ ui.onSendToPlugin(({ payload }) => {
 	const isRequest = typeof payload === "object" && payload !== null && "event" in payload;
 	if (!isRequest || payload.event !== "getApps") return;
 	ready
-		.then((mixer) => {
+		.then(async (mixer) => {
+			if (mixer) await saveVoiceApps(mixer);
 			const items = appOptions(mixer?.audio.apps() ?? [], parseSettings(stored));
 			return ui.sendToPropertyInspector({ event: "getApps", items });
 		})
 		.catch((error) => logger.error("Could not send the app list.", error));
 });
+
+/** Has to be saved before the panel gets the app list, or its next change would undo this. */
+async function saveVoiceApps(mixer: Mixer): Promise<void> {
+	const next = addVoiceApps(mixer.audio.apps(), mixer.settings);
+	if (isDeepStrictEqual(next, mixer.settings)) return;
+	mixer.settings = next;
+	const { friendsApps, knownVoiceApps } = next;
+	stored = { ...stored, friendsApps, knownVoiceApps };
+	await settings.setGlobalSettings(stored);
+}
 
 await streamDeck.connect();
 const { plugin, application } = streamDeck.info;
