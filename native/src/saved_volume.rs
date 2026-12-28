@@ -5,8 +5,10 @@
 //! thing that can be put back. Its location and layout are undocumented: anything that does not
 //! look exactly as expected is left as it is.
 
+use std::collections::HashMap;
+
 use windows::Win32::Foundation::ERROR_FILE_NOT_FOUND;
-use windows_registry::{CURRENT_USER, Result, Type};
+use windows_registry::{CURRENT_USER, Key, Result, Type};
 
 const SESSIONS: &str =
     r"Software\Microsoft\Internet Explorer\LowRegistry\Audio\PolicyConfig\PropertyStore";
@@ -22,16 +24,38 @@ pub fn app_part(session: &str) -> Option<&str> {
     session.split_once('|').map(|(_, app)| app)
 }
 
+/// Which app each saved entry belongs to, by the entry's key.
+pub type Owners = HashMap<String, String>;
+
+/// Reads the owner of every entry. Some PCs have thousands, and Stream Deck kills a plugin that takes
+/// about 0.3 s to stop, so this has to be done before that. Entries it misses are read by `restore`.
+pub fn owners() -> Owners {
+    let read = || -> Result<Owners> {
+        let sessions = CURRENT_USER.open(SESSIONS)?;
+        let entries = sessions.keys()?;
+        Ok(entries.filter_map(|key| Some((key.clone(), owner(&sessions, &key).ok()??))).collect())
+    };
+    read().unwrap_or_default()
+}
+
+fn owner(sessions: &Key, key: &str) -> Result<Option<String>> {
+    let name = existing(sessions.open(key).and_then(|session| session.get_string("")))?;
+    Ok(name.as_deref().and_then(app_part).map(str::to_owned))
+}
+
 /// Sets the saved hidden volume of these apps back to full, on every device. Nothing but a running
 /// plugin should lower it, so this is right for devices that are unplugged or were used earlier too.
 /// Tries every entry, and returns the first problem.
-pub fn restore(is_lowered_app: impl Fn(&str) -> bool) -> Result<()> {
+pub fn restore(owners: &Owners, is_lowered_app: impl Fn(&str) -> bool) -> Result<()> {
     let mut result = Ok(());
     let sessions = CURRENT_USER.open(SESSIONS)?;
     for key in sessions.keys()? {
-        let name = existing(sessions.open(&key).and_then(|session| session.get_string("")));
-        let restored = name.and_then(|name| match name.as_deref().and_then(app_part) {
-            Some(app) if is_lowered_app(app) => {
+        let app = match owners.get(&key) {
+            Some(app) => Ok(Some(app.clone())),
+            None => owner(&sessions, &key),
+        };
+        let restored = app.and_then(|app| match app {
+            Some(app) if is_lowered_app(&app) => {
                 restore_entry(&format!(r"{SESSIONS}\{key}\{VOLUMES}"))
             }
             _ => Ok(()),

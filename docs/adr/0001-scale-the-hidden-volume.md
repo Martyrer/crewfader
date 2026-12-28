@@ -11,6 +11,9 @@ would not show why. A closed app has no session to reset, so when the plugin sto
 saved copy in the registry, for every app it lowered and on every device. Its place and layout are
 undocumented. We only change entries of apps we lowered, and only if they look exactly as expected.
 
+Stream Deck kills a plugin that takes about 0.3 seconds to stop. Finding the right entries among
+thousands took most of that, so the plugin reads which app each entry belongs to when it starts.
+
 ## Considered Options
 
 - **Move the slider and remember where it was.** Every change by the user would have to be told apart

@@ -14,6 +14,7 @@ use std::{
         atomic::{AtomicBool, Ordering},
         mpsc::{Receiver, RecvTimeoutError, Sender, SyncSender},
     },
+    thread::JoinHandle,
     time::{Duration, Instant},
 };
 
@@ -94,6 +95,8 @@ struct Engine {
     /// Saved names of every app lowered so far. Some may be closed by the time this stops, or play
     /// on another device, and Windows can keep a lowered volume for them.
     lowered_apps: HashSet<String>,
+    /// Read in the background, so that stopping is fast.
+    saved_owners: Option<JoinHandle<saved_volume::Owners>>,
     rules: Rules,
     /// Unknown until the plugin has loaded its settings. Nothing is changed before that.
     levels: Option<Levels>,
@@ -142,6 +145,7 @@ impl Engine {
             devices: HashMap::new(),
             sessions: HashMap::new(),
             lowered_apps: HashSet::new(),
+            saved_owners: Some(std::thread::spawn(saved_volume::owners)),
             rules: Rules::default(),
             levels: None,
             status,
@@ -306,7 +310,9 @@ impl Engine {
         let mut result = self.scan();
         result = result.and(self.reset_lowered());
         if !self.lowered_apps.is_empty() {
-            result = result.and(saved_volume::restore(|app| self.lowered_apps.contains(app)));
+            let owners = self.saved_owners.take().and_then(|thread| thread.join().ok());
+            let is_lowered = |app: &str| self.lowered_apps.contains(app);
+            result = result.and(saved_volume::restore(&owners.unwrap_or_default(), is_lowered));
         }
         result
     }

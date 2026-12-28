@@ -21,6 +21,9 @@ const SOUND = join(TEMP, "silence.wav");
 const DIAL = { action: "com.martyrer.crewfader.dial", context: "dial", device: "deck" };
 const KEY = { action: "com.martyrer.crewfader.key", context: "key", device: "deck" };
 
+/** Stream Deck kills a plugin that needs about 300 ms to stop, before its apps are all restored. */
+const KILLED_AFTER = 200;
+
 type Message = {
 	event: string;
 	id?: string;
@@ -313,7 +316,7 @@ test("stopping right after a turn gives apps their level back at once", async ()
 	await until(() => shown(DIAL).includes("70"), "share 70");
 	expect(testVolume()).toBeCloseTo(0.36);
 	act(DIAL, "dialRotate", { ticks: 1, pressed: false });
-	expect(await stopPlugin()).toBeLessThan(500);
+	expect(await stopPlugin()).toBeLessThan(KILLED_AFTER);
 	expect(plugin?.exitCode).toBe(0);
 	expect(testVolume()).toBe(1);
 }, 20_000);
@@ -375,7 +378,7 @@ test.each([
 		await until(isLowered, "a lowered volume");
 		await stopSound();
 		await then();
-		expect(await stopPlugin()).toBeLessThan(500);
+		expect(await stopPlugin()).toBeLessThan(KILLED_AFTER);
 		await startSound();
 		expect(testVolume()).toBe(1);
 	},
